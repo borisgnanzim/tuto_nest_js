@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import type { User } from '../../types/usersType';
 import { CreateUserDto } from './dto/create-user.dto';
 import { UpdateUserDto } from './dto/update-user.dto';
@@ -42,7 +42,11 @@ export class UsersService {
         return this.users;
     }
     findOne(id: number): User {
-        return this.users.find(user => user.id === id) as User;
+        const user = this.users.find(user => user.id === id) as User;
+        if (!user) {
+            throw new NotFoundException('User not found');
+        }
+        return user;
     }
     create(userCreate: CreateUserDto): User {
         const newId = (this.users.length + 1);
@@ -55,11 +59,15 @@ export class UsersService {
     }
     update(id: number , updateUser: UpdateUserDto): User {
         const index = this.users.findIndex((user) => user.id === id);
+        if (index === -1) {
+            throw new NotFoundException('User not found');
+        }
         this.users[index] = { ...updateUser, id };
         return this.users[index];
     }
     delete(id: number): string {
         this.users = this.users.filter(user => user.id !== id);
+        
         return 'User deleted successfully';
     }
 }
