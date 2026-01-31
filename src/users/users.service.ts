@@ -5,31 +5,31 @@ export class UsersService {
 
     private users: User[] = [
         { 
-            id: '1',
+            id: 1,
             name: 'John Doe',
             email: 'john.doe@example.com',
             role: 'admin',  
         },
         {
-            id: '2',
+            id: 2,
             name: 'Jane Smith',
             email: 'jane.smith@example.com',
             role: 'user',
         },
         {
-            id: '3',
+            id: 3,
             name: 'Bob Johnson',
             email: 'bob.johnson@example.com',
             role: 'user',
         },
         {
-            id: '4',
+            id: 4,
             name: 'Alice Williams',
             email: 'alice.williams@example.com',
             role: 'user',
         },
         {
-            id: '5',
+            id: 5,
             name: 'Charlie Brown',
             email: 'charlie.brown@example.com',
             role: 'user',
@@ -39,11 +39,11 @@ export class UsersService {
     findAll(): User[] {
         return this.users;
     }
-    findOne(id: string): User {
+    findOne(id: number): User {
         return this.users.find(user => user.id === id) as User;
     }
     create(user: User): User {
-        const newId = (this.users.length + 1).toString();
+        const newId = (this.users.length + 1);
         const newUser: User = {
             ...user,
             id: newId,
@@ -51,12 +51,12 @@ export class UsersService {
         this.users.push(newUser);
         return newUser;
     }
-    update(id: string , user: User): User {
+    update(id: number , user: User): User {
         const index = this.users.findIndex((user) => user.id === id);
         this.users[index] = user;
         return user;
     }
-    delete(id: string): string {
+    delete(id: number): string {
         this.users = this.users.filter(user => user.id !== id);
         return 'User deleted successfully';
     }
