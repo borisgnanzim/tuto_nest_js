@@ -1,6 +1,8 @@
 import { Body, Controller, Delete, Get, HttpCode, Param, ParseIntPipe, Patch, Post, Query } from '@nestjs/common';
 import { UsersService } from './users.service';
 import type { User } from 'types/usersType';
+import { CreateUserDto } from './dto/create-user.dto';
+import { UpdateUserDto } from './dto/update-user.dto';
 
 @Controller('users')
 export class UsersController {
@@ -29,14 +31,14 @@ export class UsersController {
 
     @Post()
     @HttpCode(201)
-    create(@Body() user: User): User {
-        return this.usersService.create(user);
+    create(@Body() createUser: CreateUserDto): User {
+        return this.usersService.create(createUser);
     }
 
     @Patch(':id')
     @HttpCode(200)
-    update(@Param('id', ParseIntPipe) id: number,  @Body() user: User): User {
-        return this.usersService.update(id, user);
+    update(@Param('id', ParseIntPipe) id: number,  @Body() updateUser: UpdateUserDto): User {
+        return this.usersService.update(id, updateUser);
     }
 
     @Delete(':id')
