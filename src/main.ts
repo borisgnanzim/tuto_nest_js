@@ -4,10 +4,11 @@ import { AppModule } from './app.module';
 import { ValidationPipe } from '@nestjs/common';
 import { doubleCsrf } from 'csrf-csrf';
 import helmet from 'helmet';
+import { NestExpressApplication } from '@nestjs/platform-express';
 //import { AuthGuard } from './common/guards/auth.guard';
 
 async function bootstrap() {
-  const app = await NestFactory.create(AppModule);
+  const app = await NestFactory.create<NestExpressApplication>(AppModule);
   app.useGlobalPipes( new ValidationPipe());
   //app.useGlobalGuards( new AuthGuard());
   app.setGlobalPrefix('api');
@@ -18,8 +19,8 @@ async function bootstrap() {
     exposedHeaders: ['Content-Range', 'X-Total-Count'],
     maxAge: 600,
     preflightContinue: false,
-    optionSuccessStatus: 204,
-    creadentials: true,
+    optionsSuccessStatus: 204,
+    credentials: true,
   });
   const {doubleCsrfProtection} = doubleCsrf({
     cookieOptions: {
@@ -32,6 +33,7 @@ async function bootstrap() {
     getSessionIdentifier: (req: any) => req.sessionID as string,
   });
   app.use(doubleCsrfProtection);
+  app.set('trust proxy', 'loopback');
   app.use(
     helmet({
     crossOriginOpenerPolicy: false,
