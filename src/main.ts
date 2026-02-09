@@ -3,6 +3,7 @@ import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module';
 import { ValidationPipe } from '@nestjs/common';
 import { doubleCsrf } from 'csrf-csrf';
+import helmet from 'helmet';
 //import { AuthGuard } from './common/guards/auth.guard';
 
 async function bootstrap() {
@@ -31,6 +32,20 @@ async function bootstrap() {
     getSessionIdentifier: (req: any) => req.sessionID as string,
   });
   app.use(doubleCsrfProtection);
+  app.use(
+    helmet({
+    crossOriginOpenerPolicy: false,
+    contentSecurityPolicy: false,
+    crossOriginEmbedderPolicy: false,
+    crossOriginResourcePolicy: false,
+    originAgentCluster: false,
+    permittedCrossDomainPolicies: false,
+    referrerPolicy: false,
+    strictTransportSecurity: false,
+    xContentTypeOptions: false,
+    xDownloadOptions: false,
+    xFrameOptions: false,
+  }));
   await app.listen(process.env.PORT ?? 3000);
 }
 bootstrap();
