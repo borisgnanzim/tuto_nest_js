@@ -1,6 +1,8 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete, HttpCode, BadRequestException, Query, NotFoundException, ParseIntPipe } from '@nestjs/common';
+import { Controller, Get, Post, Body, Patch, Param, Delete, HttpCode, BadRequestException, Query, NotFoundException, ParseIntPipe, UseGuards } from '@nestjs/common';
 import { UserappService } from './userapp.service';
 import { Prisma } from 'generated/prisma/client';
+import { Role, Roles } from './userapp.decorator';
+import { RolesGuard } from 'src/common/guards/roles.guard';
 //import { Prisma } from '@prisma/client';
 
 
@@ -8,7 +10,14 @@ import { Prisma } from 'generated/prisma/client';
 export class UserappController {
   constructor(private readonly userappService: UserappService) {}
 
+  @Get('admin-only')
+  @Roles(Role.ADMIN)
+  getAdminData() {
+    return "This is admin data";
+  }
+
   @Post()
+  @UseGuards(RolesGuard)
   @HttpCode(201)
   create( @Body() createUser: Prisma.UserCreateInput) {
     const user = this.userappService.create( createUser);
